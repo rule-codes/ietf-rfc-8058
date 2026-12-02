@@ -2,7 +2,7 @@ import Foundation
 import RFC_3987
 import Testing
 
-@testable import RFC_8058
+@testable import IETF_RFC_8058
 
 enum `ReadmeVerification Tests` {}
 

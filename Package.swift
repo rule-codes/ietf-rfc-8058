@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 8058",
-            targets: ["RFC 8058"]
+            name: "IETF RFC 8058",
+            targets: ["IETF RFC 8058"]
         )
     ],
     dependencies: [
@@ -23,16 +23,17 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 8058",
+            name: "IETF RFC 8058",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(
-            name: "RFC 8058 Tests",
+            name: "IETF RFC 8058 Tests",
             dependencies: [
-                .target(name: "RFC 8058"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .target(name: "IETF RFC 8058"),
                 .product(name: "RFC 3987 Foundation", package: "ietf-rfc-3987"),
             ]
         ),

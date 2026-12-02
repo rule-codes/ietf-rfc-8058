@@ -1,5 +1,5 @@
+import IETF_RFC_8058
 import RFC_3987
-import RFC_8058
 import Testing
 
 enum `Unsubscribe Scheme Case Tests` {}
