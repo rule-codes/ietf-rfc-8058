@@ -107,6 +107,7 @@ extension IETF.RFC.`8058`.OneClick.Unsubscribe {
             UInt8(ascii: "0")...UInt8(ascii: "9"),
             UInt8(ascii: "-"), UInt8(ascii: "."), UInt8(ascii: "_"), UInt8(ascii: "~"):
             true
+
         default:
             false
         }
