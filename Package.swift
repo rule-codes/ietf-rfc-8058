@@ -26,15 +26,15 @@ let package = Package(
             name: "IETF RFC 8058",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(
             name: "IETF RFC 8058 Tests",
             dependencies: [
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .target(name: "IETF RFC 8058"),
-                .product(name: "RFC 3987 Foundation", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3987 Foundation Integration", package: "ietf-rfc-3987"),
             ]
         ),
     ],

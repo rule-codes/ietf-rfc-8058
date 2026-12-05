@@ -1,4 +1,4 @@
-import RFC_3987
+import IETF_RFC_3987
 
 extension IETF.RFC.`8058` {
 
