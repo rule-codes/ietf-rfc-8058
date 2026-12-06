@@ -1,7 +1,7 @@
 import Foundation
-import IETF_RFC_8058
 import IETF_RFC_3987
 import IETF_RFC_3987_Foundation_Integration
+import IETF_RFC_8058
 import Testing
 
 enum `OneClickUnsubscribe Tests` {}
