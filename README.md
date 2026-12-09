@@ -1,6 +1,6 @@
 # ietf-rfc-8058
 
-Use this package when a mailing list you send needs one-click unsubscribe headers, and when your server has to check the token in the unsubscribe request it gets back. Start from `IETF.RFC.`8058`.OneClick.Unsubscribe`. For the other list headers, such as List-Help and List-Subscribe, use swift-rfc-2369.
+Use this package when a mailing list you send needs one-click unsubscribe headers, and when your server has to check the token in the unsubscribe request it gets back. Start from `IETF.RFC.`8058`.OneClick.Unsubscribe`. For the other list headers, such as List-Help and List-Subscribe, use ietf-rfc-2369.
 
 ## Laws
 
