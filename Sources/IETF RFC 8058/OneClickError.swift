@@ -1,6 +1,6 @@
 extension IETF.RFC.`8058` {
 
-    public enum OneClickError: Swift::Error, Hashable, Sendable {
+    @frozen public enum OneClickError: Swift::Error, Hashable, Sendable {
         case requiresHTTPS
         case invalidToken(String)
         case tokenMismatch

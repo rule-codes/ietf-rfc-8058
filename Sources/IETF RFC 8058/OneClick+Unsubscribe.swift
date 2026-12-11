@@ -2,7 +2,7 @@ import IETF_RFC_3987
 
 extension IETF.RFC.`8058`.OneClick {
 
-    public struct Unsubscribe: Hashable, Sendable {
+    @frozen public struct Unsubscribe: Hashable, Sendable {
 
         public let httpsURI: IETF.RFC.`3987`.IRI
 
