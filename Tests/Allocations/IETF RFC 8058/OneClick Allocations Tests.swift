@@ -13,12 +13,25 @@
         }
 
         @Test
-        func `OneClick.Unsubscribe.init(baseURL:opaqueToken:) joins the address`() {
+        func `OneClick.Unsubscribe.init(baseURL: IRI, opaqueToken:) joins the address`() {
             let base = IETF.RFC.`3987`.IRI("https://example.com/unsubscribe")
-            Self.record("IETF.RFC.`8058`.OneClick.Unsubscribe.init(baseURL:opaqueToken:)", expected: 2) {
+            Self.record(
+                "IETF.RFC.`8058`.OneClick.Unsubscribe.init(baseURL: IETF.RFC.`3987`.IRI, opaqueToken: String)",
+                expected: 1
+            ) {
                 do {
                     Benchmark.consume(try IETF.RFC.`8058`.OneClick.Unsubscribe(baseURL: base, opaqueToken: "token123"))
                 } catch {}
+            }
+        }
+
+        @Test
+        func `OneClick.Unsubscribe.init(baseURL: Representable, opaqueToken:) joins the address`() {
+            let base = IETF.RFC.`3987`.IRI("https://example.com/unsubscribe")
+            Self.record(
+                "IETF.RFC.`8058`.OneClick.Unsubscribe.init(baseURL: some IETF.RFC.`3987`.IRI.Representable, opaqueToken: String)",
+                expected: 1
+            ) {
                 do {
                     Benchmark.consume(try Self.unsubscribe(base))
                 } catch {}

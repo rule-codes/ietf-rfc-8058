@@ -53,50 +53,52 @@ extension IETF.RFC.`8058`.OneClick {
     }
 }
 
-extension IETF.RFC.`8058`.OneClick.Unsubscribe: Codable {
+#if !hasFeature(Embedded)
+    extension IETF.RFC.`8058`.OneClick.Unsubscribe: Codable {
 
-    private enum CodingKeys: String, CodingKey {
-        case httpsURI
-        case opaqueToken
-    }
+        private enum CodingKeys: String, CodingKey {
+            case httpsURI
+            case opaqueToken
+        }
 
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let httpsURI = try container.decode(IETF.RFC.`3987`.IRI.self, forKey: .httpsURI)
-        let opaqueToken = try container.decode(String.self, forKey: .opaqueToken)
-        let suffix = "/\(opaqueToken)"
-        guard httpsURI.value.hasSuffix(suffix) else {
-            throw DecodingError.dataCorruptedError(
-                forKey: .httpsURI,
-                in: container,
-                debugDescription: "URI '\(httpsURI.value)' does not end in its opaque token '\(opaqueToken)'."
-            )
-        }
-        let baseURLString = String(decoding: httpsURI.value.utf8.dropLast(suffix.utf8.count), as: UTF8.self)
-        do {
-            try self.init(baseURL: IETF.RFC.`3987`.IRI(baseURLString), opaqueToken: opaqueToken)
-        } catch let error as IETF.RFC.`8058`.OneClickError {
-            throw DecodingError.dataCorruptedError(
-                forKey: .httpsURI,
-                in: container,
-                debugDescription: error.description
-            )
-        } catch {
-            throw DecodingError.dataCorruptedError(
-                forKey: .httpsURI,
-                in: container,
-                debugDescription: "Invalid base URI '\(baseURLString)'."
-            )
-        }
-        guard self.httpsURI == httpsURI else {
-            throw DecodingError.dataCorruptedError(
-                forKey: .httpsURI,
-                in: container,
-                debugDescription: "URI '\(httpsURI.value)' is not the URI derived from its base and opaque token."
-            )
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            let httpsURI = try container.decode(IETF.RFC.`3987`.IRI.self, forKey: .httpsURI)
+            let opaqueToken = try container.decode(String.self, forKey: .opaqueToken)
+            let suffix = "/\(opaqueToken)"
+            guard httpsURI.value.hasSuffix(suffix) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .httpsURI,
+                    in: container,
+                    debugDescription: "URI '\(httpsURI.value)' does not end in its opaque token '\(opaqueToken)'."
+                )
+            }
+            let baseURLString = String(decoding: httpsURI.value.utf8.dropLast(suffix.utf8.count), as: UTF8.self)
+            do {
+                try self.init(baseURL: IETF.RFC.`3987`.IRI(baseURLString), opaqueToken: opaqueToken)
+            } catch let error as IETF.RFC.`8058`.OneClickError {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .httpsURI,
+                    in: container,
+                    debugDescription: error.description
+                )
+            } catch {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .httpsURI,
+                    in: container,
+                    debugDescription: "Invalid base URI '\(baseURLString)'."
+                )
+            }
+            guard self.httpsURI == httpsURI else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .httpsURI,
+                    in: container,
+                    debugDescription: "URI '\(httpsURI.value)' is not the URI derived from its base and opaque token."
+                )
+            }
         }
     }
-}
+#endif
 
 extension IETF.RFC.`8058`.OneClick.Unsubscribe {
 
