@@ -137,7 +137,7 @@ extension `OneClickUnsubscribe Tests` {
                 #expect(set.count == 2)
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `OneClick.Unsubscribe is Sendable`() async throws {
                 let oneClick = try IETF.RFC.`8058`.OneClick.Unsubscribe(
                     baseURL: IETF.RFC.`3987`.IRI("https://example.com/unsubscribe"),
