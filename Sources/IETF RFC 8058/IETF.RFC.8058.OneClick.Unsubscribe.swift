@@ -36,7 +36,7 @@ extension IETF.RFC.`8058`.OneClick {
 
             let uri: IETF.RFC.`3987`.IRI
             do throws(IETF.RFC.`3987`.IRI.Error) {
-                uri = try IETF.RFC.`3987`.IRI(fullURIString)
+                uri = try IETF.RFC.`3987`.IRI(fullURIString, mode: .strict)
             } catch {
                 throw IETF.RFC.`8058`.OneClickError.invalidURI(fullURIString)
             }

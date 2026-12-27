@@ -251,6 +251,9 @@ extension `OneClickUnsubscribe Tests` {
                 #"{"httpsURI":"https://example.com/unsubscribetoken","opaqueToken":"token"}"#,
                 #"{"httpsURI":"https://example.com/unsubscribe/a/b","opaqueToken":"a/b"}"#,
                 #"{"httpsURI":"https://example.com/unsubscribe/","opaqueToken":""}"#,
+                #"{"httpsURI":"https://example.com/unsubscribe//token","opaqueToken":"token"}"#,
+                #"{"httpsURI":"unsubscribe/a:b","opaqueToken":"a:b"}"#,
+                #"{"httpsURI":"https://example.com/un subscribe/token","opaqueToken":"token"}"#,
             ])
             func `Decoding rejects values the initializer would refuse`(json: String) throws {
                 #expect(throws: DecodingError.self) {
@@ -310,6 +313,21 @@ extension `OneClickUnsubscribe Tests` {
                     try IETF.RFC.`8058`.OneClick.Unsubscribe(
                         baseURL: IETF.RFC.`3987`.IRI("https://example.com/unsubscribe"),
                         opaqueToken: token
+                    )
+                }
+            }
+
+            @Test(arguments: [
+                "https://example.com/unsubscribe\r\nBcc: other@example.com",
+                "https://example.com/unsubscribe>",
+                "https://example.com/un subscribe",
+                "https://example.com/unsubscribe%",
+            ])
+            func `A base address that would break the header is rejected`(base: String) {
+                #expect(throws: IETF.RFC.`8058`.OneClickError.invalidURI("\(base)/token")) {
+                    try IETF.RFC.`8058`.OneClick.Unsubscribe(
+                        baseURL: IETF.RFC.`3987`.IRI(stringLiteral: base),
+                        opaqueToken: "token"
                     )
                 }
             }
