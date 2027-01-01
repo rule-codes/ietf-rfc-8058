@@ -2,6 +2,7 @@ import Foundation
 import IETF_RFC_3987
 import IETF_RFC_3987_Foundation_Integration
 import IETF_RFC_8058
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `OneClickUnsubscribe Tests` {}
@@ -137,7 +138,7 @@ extension `OneClickUnsubscribe Tests` {
                 #expect(set.count == 2)
             }
 
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `OneClick.Unsubscribe is Sendable`() async throws {
                 let oneClick = try IETF.RFC.`8058`.OneClick.Unsubscribe(
                     baseURL: IETF.RFC.`3987`.IRI("https://example.com/unsubscribe"),
